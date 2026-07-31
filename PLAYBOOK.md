@@ -124,6 +124,13 @@ Issues описывают *что* делать; playbook — *как*.
 Источник правды для агентов и людей. Детали задачи — в GitHub Issue; здесь только именование.
 
 ### Ветки
+
+Перед новой веткой по issue:
+1. `git checkout main`
+2. `git pull origin main` (или `git fetch origin` + fast-forward)
+3. `git checkout -b feature/htn-<n>[-slug]`
+   Не ветвиться от устаревшего локального `main` и не от другой feature-ветки.
+
 - От `main`: `feature/htn-<issue-number>[-short-slug]`
 - `short-slug`: латиница, kebab-case, опционально (смысл за 2–4 слова)
 - Одна ветка ≈ один issue; не смешивать несвязанные задачи
