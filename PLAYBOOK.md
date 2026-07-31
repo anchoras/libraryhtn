@@ -43,15 +43,16 @@ Issues описывают *что* делать; playbook — *как*.
 
 ## Backlog
 
-Источник правды — **open issues** в GitHub:  
-https://github.com/anchoras/libraryhtn/issues
+Источники правды:
+- **Issues** (текст, labels, DoD): https://github.com/anchoras/libraryhtn/issues  
+- **GitHub Project** (очередь): поля **Status** (`Todo` / `In Progress` / …) и **Priority** (`Highest` → `High` → `Normal` → `Low` → `Lowest`)
 
-В начале сессии/loop агент смотрит open issues (`gh issue list`) и берёт следующую по **Priority** (Highest → High → Normal → Low → Lowest) и здравому смыслу меток.
+`Priority` и `Status` — поля **Project**, не labels issue. Обычный `gh issue list` / `gh label list` их **не показывают**. Смотреть очередь в UI Project или через Project API (`gh project …`; для CLI нужна scope `read:project` / `project`).
 
-Эвристика типов работ (если Priority одинаковый):
-1. characterization / фиксация поведения legacy;
-2. бизнес-фича через TDD;
-3. tech-debt / research loop.
+В начале сессии/loop:
+1. Взять open items из Project.
+2. Предпочтение: уже `In Progress`, иначе высший `Priority` среди `Todo`.
+3. При равном Priority — по дате создания начиная с самого старшего.
 
 ---
 
