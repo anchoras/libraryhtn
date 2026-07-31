@@ -1,0 +1,10 @@
+---
+description: Docker check/start before Testcontainers — see PLAYBOOK
+alwaysApply: true
+---
+
+# Docker for tests
+
+Единственный источник правды: `PLAYBOOK.md`, секция «Docker (Testcontainers / integration)».
+
+Перед `./gradlew test` или любыми Testcontainers: убедись, что Docker доступен; при необходимости запусти Docker Desktop / `scripts/ensure-docker.ps1` и дождись готовности.
